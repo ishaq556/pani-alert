@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --foreground: #0f172a;
+  --foreground-muted: #475569;
+  --border: #e2e8f0;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-foreground: #ffffff;
+
+  /* Semantic status palette */
+  --status-available: #15803d;
+  --status-available-solid: #16a34a;
+  --status-available-bg: #f0fdf4;
+  --status-available-border: #bbf7d0;
+
+  --status-shortage: #b45309;
+  --status-shortage-solid: #d97706;
+  --status-shortage-bg: #fffbeb;
+  --status-shortage-border: #fde68a;
+
+  --status-leakage: #b91c1c;
+  --status-leakage-solid: #dc2626;
+  --status-leakage-bg: #fef2f2;
+  --status-leakage-border: #fecaca;
+
+  --status-waterlogging: #4338ca;
+  --status-waterlogging-solid: #4f46e5;
+  --status-waterlogging-bg: #eef2ff;
+  --status-waterlogging-border: #c7d2fe;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-status-available: var(--status-available);
+  --color-status-available-solid: var(--status-available-solid);
+  --color-status-available-bg: var(--status-available-bg);
+  --color-status-available-border: var(--status-available-border);
+
+  --color-status-shortage: var(--status-shortage);
+  --color-status-shortage-solid: var(--status-shortage-solid);
+  --color-status-shortage-bg: var(--status-shortage-bg);
+  --color-status-shortage-border: var(--status-shortage-border);
+
+  --color-status-leakage: var(--status-leakage);
+  --color-status-leakage-solid: var(--status-leakage-solid);
+  --color-status-leakage-bg: var(--status-leakage-bg);
+  --color-status-leakage-border: var(--status-leakage-border);
+
+  --color-status-waterlogging: var(--status-waterlogging);
+  --color-status-waterlogging-solid: var(--status-waterlogging-solid);
+  --color-status-waterlogging-bg: var(--status-waterlogging-bg);
+  --color-status-waterlogging-border: var(--status-waterlogging-border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes paani-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes paani-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
+.animate-backdrop-in {
+  animation: paani-backdrop-in 180ms ease-out;
+}
+
+.animate-sheet-in {
+  animation: paani-sheet-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
